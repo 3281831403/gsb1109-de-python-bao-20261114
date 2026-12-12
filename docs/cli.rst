@@ -23,9 +23,61 @@ To handle SRT files with mixed HTML ``<tags>`` and SubStation ``{\tags}``, you c
 ``--srt-keep-html-tags --srt-keep-ssa-tags``.
 
 .. warning::
-    
+
     By default, the script works in-place; original files are overwritten. You can use the ``-o/--output-dir``
     option to specify output directory or process files in UNIX pipe fashion (``pysubs2 <infile >outfile``).
+
+Merging proofread revisions
+---------------------------
+
+If several proofreaders worked on the same subtitle file, pass the original file as input and each
+complete revised copy with ``--merge AUTHOR=FILE``. The original is the common reference; unchanged
+fields are taken from it, so a timing-only revision never reverts another reviewer's text edits::
+
+    pysubs2 --merge 甲=retimed.srt --merge 乙=proofread.srt --merge 丙=split.srt \
+            --merge-report report.json original.srt
+
+An optional ``@VERSION`` serves as an explicit revision version label
+(``--merge 乙=proofread-v2.srt@v2``). Without one, the version is a content digest, so importing
+the same edited copy twice does not create a second version.
+
+Splitting one subtitle into several is supported: an edit from another reviewer is placed in the
+split event which uniquely contains it. An edit at a split boundary, where several destinations
+are possible, is not guessed and is listed under ``unresolved``. The JSON report records, for every
+original sentence, its time range and text, the merged events, and which reviewer (and version)
+supplied each field; conflicts name the exact original span and the competing values, so the
+subtitle can be published while only the disputed spot is sent back for a decision::
+
+    {
+      "authors": ["甲", "乙", "丙"],
+      "versions": {"甲": "r2", "乙": "p1", "丙": "s1"},
+      "groups": [
+        {
+          "base_index": 0,
+          "base_span": {"start": 0, "end": 2000},
+          "base_text": "今天天气很好我们出去玩吧",
+          "split_by": "丙",
+          "authors": ["甲", "乙", "丙"],
+          "timing_authors": ["甲"],
+          "text_authors": ["乙", "丙"],
+          "events": [...],
+          "edits": [...]
+        }
+      ],
+      "unresolved": [],
+      "conflicts": [],
+      "inserted": []
+    }
+
+A conflict on one sentence does not block the rest of the file. Use ``--merge-strict`` to get a
+non-zero exit status when a merge leaves conflicts or unresolved changes; the merged output and the
+report are still written either way.
+
+.. note::
+
+    ``--merge`` processes exactly one input file and may be combined with the usual output options,
+    such as ``--to``, ``--output-dir`` and ``--clean``. The merged subtitles are written to the normal
+    output; the JSON report is only written when ``--merge-report`` is given.
 
 CLI parameters
 --------------
@@ -34,7 +86,7 @@ CLI parameters
 
 ::
 
-    usage: pysubs2 [-h] [-v] [-f {srt,ass,ssa,microdvd,json,mpl2,tmp,vtt}] [-t {srt,ass,ssa,microdvd,json,mpl2,tmp,vtt}] [--input-enc ENCODING] [--output-enc ENCODING] [--enc-error-handling {strict,surrogateescape}] [--fps FPS] [-o DIR] [--clean] [--verbose]
+    usage: pysubs2 [-h] [-v] [-f {srt,ass,ssa,microdvd,json,mpl2,tmp,vtt}] [-t {srt,ass,ssa,microdvd,json,mpl2,tmp,vtt}] [--input-enc ENCODING] [--output-enc ENCODING] [--enc-error-handling {strict,surrogateescape}] [--fps FPS] [-o DIR] [--clean] [--verbose] [--merge AUTHOR=FILE[@VERSION]] [--merge-report FILE] [--merge-strict]
                    [--shift TIME | --shift-back TIME | --transform-framerate FPS1 FPS2] [--srt-keep-unknown-html-tags] [--srt-keep-html-tags] [--srt-keep-ssa-tags] [--sub-no-write-fps-declaration]
                    [FILE ...]
 
@@ -66,6 +118,12 @@ CLI parameters
       --shift-back TIME     The opposite of --shift (subtitles will appear sooner).
       --transform-framerate FPS1 FPS2
                             Multiply all timestamps by FPS1/FPS2 ratio.
+
+    proofreading merge:
+      --merge AUTHOR=FILE[@VERSION]
+                            Merge a proofread revision of the input file. May be repeated, once per reviewer. The input file is the common original; unchanged fields are taken from it, so a timing-only revision cannot revert another reviewer's text edits.
+      --merge-report FILE   Write the merge report (provenance per original sentence, unresolved changes, conflicts) as JSON. Only valid with --merge.
+      --merge-strict        Exit with an error status when the merge leaves conflicts or unresolved changes.
 
     optional arguments (SRT):
       --srt-keep-unknown-html-tags

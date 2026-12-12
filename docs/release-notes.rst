@@ -1,6 +1,21 @@
 Release Notes
 =============
 
+**Unreleased**
+
+- Added :func:`pysubs2.merge_revisions` and :meth:`SSAFile.merge_revisions` for three-way merging of
+  proofread revisions of one subtitle file. Changes are merged per field against the original, so a
+  timing-only revision cannot revert another reviewer's text edits, and a split by one reviewer keeps
+  the other reviewers' wording in each resulting part. Each original sentence keeps a :class:`pysubs2.revision.MergeGroup`
+  with its time range, text, merged events, and per-field author/version attribution; text edits carry
+  the exact edited span, and unresolved changes and conflicts record the original sentence, the disputed
+  span, the reviewers and their revision versions. A conflict on one sentence does not block publication
+  of the rest. Events a reviewer adds are kept and reported instead of being dropped.
+- Added ``--merge AUTHOR=FILE[@VERSION]``, ``--merge-report`` and ``--merge-strict`` to the CLI.
+- Added ``tools/merge_verify``, a reproducible end-to-end check that reads the merged file with an
+  independent SRT reader and renders it with libass, comparing frame fingerprints against a reference
+  built from the merge report; it includes negative controls for the failure modes above.
+
 **1.9.1** --- released on 2026-10-30
 
 - SRT parser is more conservative about removing subtitle indices (Issue #119)

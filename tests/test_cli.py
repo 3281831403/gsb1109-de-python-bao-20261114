@@ -1,7 +1,10 @@
+import json
 import subprocess
 import sys
 from io import StringIO
 from typing import Any
+
+import pytest
 
 from pysubs2.cli import Pysubs2CLI
 
@@ -419,3 +422,84 @@ def test_win1250_passthrough_with_surrogateescape(tmp_path: Any) -> None:
         output_bytes = fp.read().replace(b"\r", b"")
 
     assert input_bytes_win1250 == output_bytes
+
+
+def test_merge_revisions_cli(tmp_path: Any) -> None:
+    original = tmp_path / "original.srt"
+    original.write_text(TEST_SRT_FILE, encoding="utf-8")
+
+    retimed = tmp_path / "retimed.srt"
+    retimed.write_text(TEST_SRT_FILE.replace("00:00:00,000", "00:00:01,000"), encoding="utf-8")
+
+    proofread = tmp_path / "proofread.srt"
+    proofread.write_text(
+        TEST_SRT_FILE.replace("An example subtitle.", "An example subbtitle."),
+        encoding="utf-8",
+    )
+
+    report = tmp_path / "report.json"
+    outdir = tmp_path / "out"
+    cli = Pysubs2CLI()
+    status = cli([
+        "--merge", f"甲={retimed}",
+        "--merge", f"乙={proofread}@v2",
+        "--merge-report", str(report),
+        "-o", str(outdir),
+        str(original),
+    ])
+
+    assert status == 0
+    out = (outdir / "original.srt").read_text(encoding="utf-8")
+    assert "00:00:01,000 --> 00:01:00,000" in out
+    assert "An example subbtitle." in out
+
+    payload = json.loads(report.read_text(encoding="utf-8"))
+    assert payload["authors"] == ["甲", "乙"]
+    assert payload["versions"] == {"甲": payload["versions"]["甲"], "乙": "v2"}
+    provenance = payload["groups"][0]["events"][0]["provenance"]
+    assert provenance["field_authors"]["start"] == ["甲"]
+    assert provenance["field_authors"]["text"] == ["乙"]
+
+
+def test_merge_revisions_cli_strict_reports_conflicts(tmp_path: Any) -> None:
+    original = tmp_path / "original.srt"
+    original.write_text(TEST_SRT_FILE, encoding="utf-8")
+
+    left = tmp_path / "left.srt"
+    left.write_text(TEST_SRT_FILE.replace("An example subtitle.", "An example subtitle?"), encoding="utf-8")
+    right = tmp_path / "right.srt"
+    right.write_text(TEST_SRT_FILE.replace("An example subtitle.", "An example subtitle!"), encoding="utf-8")
+
+    report = tmp_path / "report.json"
+    outdir = tmp_path / "out"
+    cli = Pysubs2CLI()
+    status = cli([
+        "--merge", f"乙={left}",
+        "--merge", f"丁={right}",
+        "--merge-report", str(report),
+        "--merge-strict",
+        "-o", str(outdir),
+        str(original),
+    ])
+
+    assert status == 1
+    payload = json.loads(report.read_text(encoding="utf-8"))
+    assert len(payload["conflicts"]) == 1
+    conflict = payload["conflicts"][0]
+    assert conflict["field"] == "text"
+    assert set(conflict["authors"]) == {"乙", "丁"}
+    assert conflict["base_text"] == "An example subtitle."
+
+
+def test_merge_report_requires_merge(tmp_path: Any) -> None:
+    path = tmp_path / "test.srt"
+    path.write_text(TEST_SRT_FILE, encoding="utf-8")
+    cli = Pysubs2CLI()
+    with pytest.raises(SystemExit):
+        cli(["--merge-report", str(tmp_path / "r.json"), str(path)])
+
+
+def test_merge_empty_revision_argument_is_rejected() -> None:
+    cli = Pysubs2CLI()
+    with pytest.raises(SystemExit):
+        cli(["--merge", "=missing-author.srt", "x.srt"])
