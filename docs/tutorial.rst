@@ -51,9 +51,48 @@ Individual subtitles are :class:`pysubs2.SSAEvent` objects and have the attribut
     there was a SubRip file
     with two subtitles.
 
+Word-level alignment from karaoke
+---------------------------------
+
+Karaoke lines use ``\k`` tags whose value is a duration in centiseconds. You can turn
+them into a table of words with absolute timestamps:
+
+    >>> ev = pysubs2.SSAEvent(start=10000, end=13000,
+    ...                       text=r"{\k50}{\k50}SUN{\i1}DAY{\i0}{\k50} night")
+    >>> for word in ev.karaoke:
+    ...     print(word.text, word.start, word.end, word.word_index)
+    SUNDAY 10500 11000 0
+    night 11000 11500 1
+
+The first beat is empty: it consumes half a second and is *not* a word, so ``SUN``
+starts at 10500 rather than at the line start - dropping the pause would shift the
+entire line earlier. The italic tag inside ``SUNDAY`` does not split the word. Empty
+beats are available in ``ev.karaoke.beats`` (with ``word_index=None``), so pauses
+survive a JSON/CSV export round trip.
+
+If the tagged durations run past the line end, alignment stops at the first beat that
+would overflow, keeps the earlier words, and reports the unresolved tail:
+
+    >>> result = pysubs2.align_event(
+    ...     pysubs2.SSAEvent(start=0, end=250, text=r"{\k10}one{\k10}two{\k10}three"))
+    >>> [w.text for w in result]
+    ['one', 'two']
+    >>> result.first_conflict.beat_number
+    3
+
+Each line is also a processing window with its actual dwell, reviewable even when
+streaming:
+
+    >>> line, = list(pysubs2.iter_aligned_lines(subs))
+    >>> line.window.word_dwell, line.window.empty_dwell
+    (1000, 500)
+
+Use ``pysubs2.align_file(subs)`` (or the ``--karaoke`` CLI option) for a whole file,
+``pysubs2.iter_aligned_words(subs)`` for a lazy stream, and ``pysubs2.compare_with_audio``
+to cross-check the result against independent audio time anchors.
+
 A point about character encoding
 ################################
-
 By default, pysubs2 uses `UTF-8 <https://en.wikipedia.org/wiki/UTF-8>`_ character encoding when reading and writing files,
 which enjoys wide software support, can represent any character from `Unicode <https://en.wikipedia.org/wiki/Unicode>`_,
 and is efficient in terms of disk space. It's arguably "the" character encoding to use for text storage today, but it

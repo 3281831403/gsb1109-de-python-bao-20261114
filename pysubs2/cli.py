@@ -94,6 +94,15 @@ class Pysubs2CLI:
         parser.add_argument("--clean", action="store_true",
                             help="Attempt to remove non-essential subtitles (eg. karaoke, SSA drawing tags), "
                                  "strip styling information when saving to non-SSA formats")
+        parser.add_argument("--karaoke", choices=("json", "csv"),
+                            help="Write a word-level alignment table from ASS karaoke tags to standard output "
+                                 "instead of converting subtitles. Conflicting lines are reported on standard "
+                                 "error and the command exits with status 1.")
+        parser.add_argument("--karaoke-beats", action="store_true",
+                            help="(output) with --karaoke, write the beat table instead of the word table, "
+                                 "including empty beats (pauses) and zero-duration beats")
+        parser.add_argument("--karaoke-comments", action="store_true",
+                            help="(output) with --karaoke, also include comment lines")
         parser.add_argument("--verbose", action="store_true",
                             help="Print misc logging")
 
@@ -169,6 +178,11 @@ class Pysubs2CLI:
 
                     self.process(subs, args)
 
+                    if args.karaoke is not None:
+                        if self.write_karaoke(subs, args):
+                            errors += 1
+                        continue
+
                     if args.output_format is None:
                         outpath = inpath
                         output_format = subs.format
@@ -192,6 +206,10 @@ class Pysubs2CLI:
 
             subs = SSAFile.from_file(infile, args.input_format, fps=args.fps)
             self.process(subs, args)
+            if args.karaoke is not None:
+                if self.write_karaoke(subs, args):
+                    errors += 1
+                return 0 if errors == 0 else 1
             output_format = args.output_format or subs.format
             assert output_format is not None, "output_format must not be None (it's either given or inferred at read time)"
             subs.to_file(outfile, output_format, fps=args.fps, apply_styles=not args.clean)
@@ -200,6 +218,60 @@ class Pysubs2CLI:
             errors += 1
 
         return 0 if errors == 0 else 1
+
+    @staticmethod
+    def write_karaoke(subs: SSAFile, args: argparse.Namespace) -> bool:
+        """
+        Write karaoke alignment to stdout; return True if conflicts were found.
+
+        Lines are aligned and written one at a time, so the terminal replay of a
+        large file is bounded by the largest single line rather than by the whole
+        word table. With ``--karaoke-beats`` the beat table (which includes
+        empty beats, i.e. pauses, zero-duration beats and style splits inside a
+        word) is written instead of the word table.
+        """
+        import json
+
+        from .karaoke import iter_aligned_lines
+
+        csv_writer = None
+        if args.karaoke == "csv":
+            import csv
+            from dataclasses import fields
+
+            from .karaoke import KaraokeBeat, KaraokeWord
+
+            record_type = KaraokeBeat if args.karaoke_beats else KaraokeWord
+            csv_writer = csv.DictWriter(
+                sys.stdout,
+                fieldnames=[field.name for field in fields(record_type)],
+                extrasaction="ignore",
+            )
+            csv_writer.writeheader()
+        else:
+            sys.stdout.write("[")
+
+        conflicts = 0
+        first_record = True
+        for line in iter_aligned_lines(subs, include_comments=args.karaoke_comments):
+            records = line.beats if args.karaoke_beats else line.words
+            for record in records:
+                row = record.as_dict()
+                if csv_writer is not None:
+                    csv_writer.writerow(row)
+                else:
+                    encoded = json.dumps(row, ensure_ascii=False, indent=2)
+                    indented = "\n".join("  " + piece for piece in encoded.split("\n"))
+                    sys.stdout.write(("\n" if first_record else ",\n") + indented)
+                    first_record = False
+            for conflict in line.conflicts:
+                conflicts += 1
+                print(f"warning: {conflict.message}", file=sys.stderr)
+
+        if csv_writer is None:
+            sys.stdout.write("]\n" if first_record else "\n]\n")
+
+        return conflicts > 0
 
     @staticmethod
     def process(subs: SSAFile, args: argparse.Namespace) -> None:

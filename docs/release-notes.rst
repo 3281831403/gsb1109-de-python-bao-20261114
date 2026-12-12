@@ -1,6 +1,26 @@
 Release Notes
 =============
 
+**Unreleased**
+
+- Added word-level alignment for ASS karaoke lines in ``pysubs2.karaoke``
+  (``align_text``, ``align_event``, ``align_file``, plus ``SSAEvent.karaoke``
+  and ``SSAFile.align_karaoke()``). Records carry absolute timestamps, the
+  source line and plaintext, word order and beat index, so misaligned samples
+  can be traced back to the lyric line. Empty beats consume time without
+  producing words (a leading pause no longer shifts the rest of the line
+  earlier), formatting tags inside a word do not split it, grouped karaoke
+  markers give the same word evidence as separate ones, and duration overflow
+  is reported at the first conflicting beat while the trusted prefix remains
+  usable. The beat table keeps pauses for export round trips; per-line
+  :class:`~pysubs2.KaraokeWindow` records make the actual dwell reviewable, and
+  ``iter_aligned_lines`` / ``iter_aligned_words`` stream one line at a time so
+  a large file does not need the whole table in memory.
+- Added ``compare_with_audio`` and ``first_misaligned_beat`` to locate the first
+  genuinely misaligned beat from subtitle evidence and an independent audio
+  time anchor track, keeping the agreed prefix when only the tail is wrong.
+- Added ``--karaoke json|csv`` option to the CLI.
+
 **1.9.1** --- released on 2026-10-30
 
 - SRT parser is more conservative about removing subtitle indices (Issue #119)

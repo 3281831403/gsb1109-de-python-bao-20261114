@@ -52,6 +52,9 @@ Misc methods
 ~~~~~~~~~~~~
 
 .. automethod:: SSAFile.remove_miscellaneous_events
+.. automethod:: SSAFile.align_karaoke
+.. automethod:: SSAFile.iter_karaoke_lines
+.. automethod:: SSAFile.iter_karaoke_words
 .. automethod:: SSAFile.equals
 .. automethod:: SSAFile.sort
 
@@ -167,3 +170,13 @@ Misc functions
 --------------
 
 .. autofunction:: pysubs2.whisper.load_from_whisper
+
+``pysubs2.karaoke`` --- word-level karaoke alignment
+---------------------------------------------------
+
+.. automodule:: pysubs2.karaoke
+   :members: KaraokeWord, KaraokeBeat, KaraokeConflict, KaraokeWindow, KaraokeLine,
+             KaraokeAlignment, AudioWord, AnchorMismatch, AnchorComparison, MisalignedBeat,
+             align_text, align_event, align_file, iter_aligned_lines, iter_aligned_words,
+             compare_with_audio, first_misaligned_beat
+

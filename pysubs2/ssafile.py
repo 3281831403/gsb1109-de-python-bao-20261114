@@ -5,7 +5,16 @@ import logging
 from collections.abc import Iterable, Iterator, MutableSequence
 from itertools import chain
 from pathlib import Path
-from typing import Any, ClassVar, Literal, TextIO, Unpack, overload, override
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    ClassVar,
+    Literal,
+    TextIO,
+    Unpack,
+    overload,
+    override,
+)
 
 from .common import IntOrFloat, PathOrStr
 from .formats.jsonformat import JSONFormat
@@ -21,6 +30,9 @@ from .formats.whisper import WhisperJAXFormat
 from .ssaevent import SSAEvent
 from .ssastyle import SSAStyle
 from .time import make_time, ms_to_str
+
+if TYPE_CHECKING:
+    from .karaoke import KaraokeAlignment, KaraokeLine, KaraokeWord
 
 logger = logging.getLogger(__name__)
 
@@ -1072,6 +1084,39 @@ class SSAFile(MutableSequence[SSAEvent]):
         Return list of events excluding SSA comment lines and lines with SSA drawing tags
         """
         return [e for e in self if e.is_text]
+
+    def align_karaoke(self, *, include_comments: bool = False) -> "KaraokeAlignment":
+        """
+        Build a word-level alignment table from karaoke lines in this file.
+
+        This is a convenience wrapper around :func:`pysubs2.align_file`. Events
+        are skipped if they are drawings, and comment lines are skipped unless
+        ``include_comments`` is true.
+
+        Arguments:
+            include_comments (bool): Also align comment events.
+
+        Returns:
+            :class:`pysubs2.KaraokeAlignment` with :class:`pysubs2.KaraokeWord`
+            records and any :class:`pysubs2.KaraokeConflict` reports.
+        """
+        from .karaoke import align_file
+        return align_file(self, include_comments=include_comments)
+
+    def iter_karaoke_lines(self, *, include_comments: bool = False) -> "Iterator[KaraokeLine]":
+        """
+        Align karaoke lines lazily, yielding one :class:`pysubs2.KaraokeLine` at a time.
+
+        This keeps memory bounded by a single line, so large files do not need
+        the whole word table at once. See :func:`pysubs2.iter_aligned_lines`.
+        """
+        from .karaoke import iter_aligned_lines
+        return iter_aligned_lines(self, include_comments=include_comments)
+
+    def iter_karaoke_words(self, *, include_comments: bool = False) -> "Iterator[KaraokeWord]":
+        """Yield aligned karaoke words lazily, in line order."""
+        from .karaoke import iter_aligned_words
+        return iter_aligned_words(self, include_comments=include_comments)
 
     def equals(self, other: "SSAFile") -> bool:
         """
