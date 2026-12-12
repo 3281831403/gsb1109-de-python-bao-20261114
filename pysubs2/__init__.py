@@ -1,7 +1,20 @@
-from . import cli, exceptions, formats, time
+from . import cli, exceptions, formats, sampler, time
 from .common import VERSION, Alignment, Color
 from .exceptions import *
 from .formats import whisper
+from .sampler import (
+    CandidateWindow,
+    ExclusionReason,
+    SeamEvidence,
+    SelectionResult,
+    Utterance,
+    WindowClip,
+    WindowViolation,
+    probe_clip,
+    select_windows,
+    utterances_from_events,
+    write_window_clip,
+)
 from .ssaevent import SSAEvent
 from .ssafile import SSAFile
 from .ssastyle import SSAStyle
@@ -9,18 +22,30 @@ from .ssastyle import SSAStyle
 __all__ = [
     "VERSION",
     "Alignment",
+    "CandidateWindow",
     "Color",
+    "ExclusionReason",
     "SSAEvent",
     "SSAFile",
     "SSAStyle",
+    "SeamEvidence",
+    "SelectionResult",
+    "Utterance",
+    "WindowClip",
+    "WindowViolation",
     "cli",
     "exceptions",
     "formats",
     "load",
     "load_from_whisper",
     "make_time",
+    "probe_clip",
+    "sampler",
+    "select_windows",
     "time",
+    "utterances_from_events",
     "whisper",
+    "write_window_clip",
 ]
 
 #: Alias for :meth:`SSAFile.load()`.

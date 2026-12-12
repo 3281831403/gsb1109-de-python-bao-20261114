@@ -1,0 +1,122 @@
+[
+  {
+    "window_id": "W075",
+    "start": 7500,
+    "end": 12500
+  },
+  {
+    "window_id": "W050",
+    "start": 5000,
+    "end": 10000
+  },
+  {
+    "window_id": "W125",
+    "start": 12500,
+    "end": 17500
+  },
+  {
+    "window_id": "W500",
+    "start": 50000,
+    "end": 55000
+  },
+  {
+    "window_id": "W585",
+    "start": 58500,
+    "end": 63500
+  },
+  {
+    "window_id": "W225",
+    "start": 22500,
+    "end": 27500
+  },
+  {
+    "window_id": "W475",
+    "start": 47500,
+    "end": 52500
+  },
+  {
+    "window_id": "W200",
+    "start": 20000,
+    "end": 25000
+  },
+  {
+    "window_id": "W300",
+    "start": 30000,
+    "end": 35000
+  },
+  {
+    "window_id": "W025",
+    "start": 2500,
+    "end": 7500
+  },
+  {
+    "window_id": "W425",
+    "start": 42500,
+    "end": 47500
+  },
+  {
+    "window_id": "W350",
+    "start": 35000,
+    "end": 40000
+  },
+  {
+    "window_id": "W550",
+    "start": 55000,
+    "end": 60000
+  },
+  {
+    "window_id": "W375",
+    "start": 37500,
+    "end": 42500
+  },
+  {
+    "window_id": "W325",
+    "start": 32500,
+    "end": 37500
+  },
+  {
+    "window_id": "W100",
+    "start": 10000,
+    "end": 15000
+  },
+  {
+    "window_id": "W000",
+    "start": 0,
+    "end": 5000
+  },
+  {
+    "window_id": "W275",
+    "start": 27500,
+    "end": 32500
+  },
+  {
+    "window_id": "W175",
+    "start": 17500,
+    "end": 22500
+  },
+  {
+    "window_id": "W250",
+    "start": 25000,
+    "end": 30000
+  },
+  {
+    "window_id": "W150",
+    "start": 15000,
+    "end": 20000
+  },
+  {
+    "window_id": "W525",
+    "start": 52500,
+    "end": 57500
+  },
+  {
+    "window_id": "W450",
+    "start": 45000,
+    "end": 50000
+  },
+  {
+    "window_id": "W400",
+    "start": 40000,
+    "end": 45000
+  }
+]

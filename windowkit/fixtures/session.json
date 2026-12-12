@@ -1,0 +1,121 @@
+{
+  "source_audio": "/home/zq/feedback/uidreczz28kWSsAuftQ/windowkit/fixtures/source.wav",
+  "max_windows": 4,
+  "candidates": "/home/zq/feedback/uidreczz28kWSsAuftQ/windowkit/fixtures/candidates.json",
+  "tracks": [
+    {
+      "name": "A",
+      "path": "/home/zq/feedback/uidreczz28kWSsAuftQ/windowkit/fixtures/track_a.srt",
+      "annotations": [
+        {
+          "line": 0,
+          "source_id": 1,
+          "forbidden": false,
+          "required": false
+        },
+        {
+          "line": 1,
+          "source_id": 2,
+          "forbidden": false,
+          "required": false
+        },
+        {
+          "line": 2,
+          "source_id": 3,
+          "forbidden": false,
+          "required": false
+        },
+        {
+          "line": 3,
+          "source_id": 4,
+          "forbidden": true,
+          "required": false
+        },
+        {
+          "line": 4,
+          "source_id": 5,
+          "forbidden": false,
+          "required": true
+        },
+        {
+          "line": 5,
+          "source_id": 6,
+          "forbidden": false,
+          "required": false
+        },
+        {
+          "line": 6,
+          "source_id": 7,
+          "forbidden": false,
+          "required": true
+        },
+        {
+          "line": 7,
+          "source_id": 8,
+          "forbidden": false,
+          "required": false
+        },
+        {
+          "line": 8,
+          "source_id": 9,
+          "forbidden": false,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "B",
+      "path": "/home/zq/feedback/uidreczz28kWSsAuftQ/windowkit/fixtures/track_b.srt",
+      "annotations": [
+        {
+          "line": 0,
+          "source_id": 1,
+          "forbidden": false,
+          "required": false
+        },
+        {
+          "line": 1,
+          "source_id": 2,
+          "forbidden": false,
+          "required": false
+        },
+        {
+          "line": 2,
+          "source_id": 4,
+          "forbidden": false,
+          "required": false
+        },
+        {
+          "line": 3,
+          "source_id": 5,
+          "forbidden": false,
+          "required": true
+        },
+        {
+          "line": 4,
+          "source_id": 6,
+          "forbidden": false,
+          "required": false
+        },
+        {
+          "line": 5,
+          "source_id": 7,
+          "forbidden": false,
+          "required": true
+        },
+        {
+          "line": 6,
+          "source_id": 8,
+          "forbidden": false,
+          "required": false
+        },
+        {
+          "line": 7,
+          "source_id": 9,
+          "forbidden": false,
+          "required": false
+        }
+      ]
+    }
+  ]
+}

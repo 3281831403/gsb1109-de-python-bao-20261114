@@ -167,3 +167,9 @@ Misc functions
 --------------
 
 .. autofunction:: pysubs2.whisper.load_from_whisper
+
+``pysubs2.sampler`` --- recording window selection
+---------------------------------------------------
+
+.. automodule:: pysubs2.sampler
+   :members:
