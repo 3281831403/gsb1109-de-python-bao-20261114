@@ -1,0 +1,34 @@
+{
+  "cuts": [
+    {
+      "track_id": "A",
+      "start_ms": 18000,
+      "end_ms": 19000,
+      "reason": "cut BEFORE the inline \\rInterview reset on the yellow line"
+    },
+    {
+      "track_id": "B",
+      "start_ms": 20000,
+      "end_ms": 21000,
+      "reason": "cut AFTER the inline \\rInterview reset on the green line"
+    },
+    {
+      "track_id": "A",
+      "start_ms": 12000,
+      "end_ms": 13000,
+      "reason": "cut inside the named \\rOnlyA reset line (resolvable boundary)"
+    },
+    {
+      "track_id": "A",
+      "start_ms": 29000,
+      "end_ms": 30000,
+      "reason": "cut inside karaoke timed line (must be refused: unportable)"
+    },
+    {
+      "track_id": "B",
+      "start_ms": 30000,
+      "end_ms": 31000,
+      "reason": "cut inside \\pos line (must be refused: unportable)"
+    }
+  ]
+}

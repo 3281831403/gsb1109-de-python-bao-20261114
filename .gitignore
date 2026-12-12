@@ -70,3 +70,7 @@ temp/
 
 # Python virtual env
 venv/
+
+# local virtualenv and render verification frames
+.venv/
+artifacts/verify_frames/
