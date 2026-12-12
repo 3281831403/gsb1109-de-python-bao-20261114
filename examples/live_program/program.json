@@ -1,0 +1,182 @@
+{
+  "program_id": "city-night-voyage-20261212",
+  "title": "城市夜航·跨年直播特别节目",
+  "expected_duration_ms": 7200000,
+  "alignment_tolerance_ms": 300,
+  "duration_tolerance_ms": 1000,
+  "broadcast_order": [
+    "seg_001_opening",
+    "seg_002_intro",
+    "seg_003_main_a",
+    "seg_005_mid",
+    "seg_004_gap",
+    "seg_003_switch",
+    "seg_006_dupe",
+    "seg_007_wrap",
+    "seg_008_guest",
+    "seg_009_finale"
+  ],
+  "segments": {
+    "seg_001_opening": {
+      "program_start_ms": 0,
+      "program_end_ms": 600000,
+      "source_id": "enc-a"
+    },
+    "seg_002_intro": {
+      "program_start_ms": 600000,
+      "program_end_ms": 1200000,
+      "source_id": "enc-a"
+    },
+    "seg_003_main_a": {
+      "program_start_ms": 1200000,
+      "program_end_ms": 1800000,
+      "source_id": "enc-a"
+    },
+    "seg_005_mid": {
+      "program_start_ms": 1800000,
+      "program_end_ms": 2400000,
+      "source_id": "enc-a"
+    },
+    "seg_004_gap": {
+      "program_start_ms": 2400000,
+      "program_end_ms": 3000000,
+      "source_id": "enc-a"
+    },
+    "seg_003_switch": {
+      "program_start_ms": 3000000,
+      "program_end_ms": 3600000,
+      "source_id": "enc-c"
+    },
+    "seg_006_dupe": {
+      "program_start_ms": 3600000,
+      "program_end_ms": 4800000,
+      "source_id": "enc-a"
+    },
+    "seg_007_wrap": {
+      "program_start_ms": 4800000,
+      "program_end_ms": 5400000,
+      "source_id": "enc-b"
+    },
+    "seg_008_guest": {
+      "program_start_ms": 5400000,
+      "program_end_ms": 6000000,
+      "source_id": "enc-x"
+    },
+    "seg_009_finale": {
+      "program_start_ms": 6000000,
+      "program_end_ms": 7200000,
+      "source_id": "enc-a"
+    }
+  },
+  "anchors": [
+    {
+      "anchor_id": "a-open",
+      "segment_id": "seg_001_opening",
+      "program_ms": 5000,
+      "text": "各位观众晚上好，欢迎收看《城市夜航》直播"
+    },
+    {
+      "anchor_id": "a-s1",
+      "segment_id": "seg_001_opening",
+      "program_ms": 120000,
+      "text": "记者已经到达江滨步道，那里的灯光刚刚亮起"
+    },
+    {
+      "anchor_id": "a-s2",
+      "segment_id": "seg_002_intro",
+      "program_ms": 605000,
+      "text": "这里是江滨步道的主入口，人流正在有序进入"
+    },
+    {
+      "anchor_id": "a-s3",
+      "segment_id": "seg_003_main_a",
+      "program_ms": 1205000,
+      "text": "观景平台的视野非常开阔，可以看到两岸的灯火"
+    },
+    {
+      "anchor_id": "a-s5",
+      "segment_id": "seg_005_mid",
+      "program_ms": 1805000,
+      "text": "灯光秀结束，江面恢复了平静"
+    },
+    {
+      "anchor_id": "a-s4",
+      "segment_id": "seg_004_gap",
+      "program_ms": 2405000,
+      "text": "现在回到骑楼街，评书场的演出还在继续"
+    },
+    {
+      "anchor_id": "a-sw1",
+      "segment_id": "seg_003_switch",
+      "program_ms": 3005000,
+      "text": "信号切换到第二演播室，这里是城市频道的备用直播间"
+    },
+    {
+      "anchor_id": "a-sw2",
+      "segment_id": "seg_003_switch",
+      "program_ms": 3060000,
+      "text": "换源之后，我们继续关注骑楼街到江边的动线"
+    },
+    {
+      "anchor_id": "a-s6",
+      "segment_id": "seg_006_dupe",
+      "program_ms": 3605000,
+      "text": "回到主演播室，主持人正在汇总今晚的路线"
+    },
+    {
+      "anchor_id": "a-s6b",
+      "segment_id": "seg_006_dupe",
+      "program_ms": 4060000,
+      "text": "答案是江中心的观景平台，主会场设在那里"
+    },
+    {
+      "anchor_id": "a-w1",
+      "segment_id": "seg_007_wrap",
+      "program_ms": 4805000,
+      "text": "主会场的灯光开始按倒计时节奏变化"
+    },
+    {
+      "anchor_id": "a-w2",
+      "segment_id": "seg_007_wrap",
+      "program_ms": 5005000,
+      "text": "时钟回绕之后，画面继续进入倒计时时段"
+    },
+    {
+      "anchor_id": "a-f1",
+      "segment_id": "seg_009_finale",
+      "program_ms": 6005000,
+      "text": "主会场的倒计时进入最后阶段"
+    },
+    {
+      "anchor_id": "a-f2",
+      "segment_id": "seg_009_finale",
+      "program_ms": 7100000,
+      "text": "三、二、一——新年快乐！"
+    }
+  ],
+  "expectations": {
+    "phase1_max_seq": 8,
+    "phase1_canonical_cues": 54,
+    "phase2_canonical_cues_without_guest": 71,
+    "final_canonical_cues": 79,
+    "duplicate_event_groups": 10,
+    "duplicate_delivery_groups": 1,
+    "duplicate_occurrences_suppressed": 10,
+    "clock_wrap_segments": [
+      "seg_007_wrap"
+    ],
+    "same_name_basename": "seg_003.srt",
+    "same_name_segments": [
+      "seg_003_main_a",
+      "seg_003_switch"
+    ],
+    "late_gap_segment": "seg_004_gap",
+    "empty_delivery_id": "d4",
+    "late_filling_delivery_id": "d10",
+    "unmapped_segment": "seg_008_guest",
+    "cache_max_segments": 4,
+    "phase2_newly_accounted": 4,
+    "phase2_already_known": 8,
+    "rerun_already_known": 12
+  }
+}

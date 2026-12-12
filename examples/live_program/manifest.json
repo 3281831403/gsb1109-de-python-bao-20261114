@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "program_id": "city-night-voyage-20261212",
+  "description": "城市夜航长直播分段投递清单（到达顺序与节目播出顺序不同）",
+  "deliveries": [
+    {
+      "delivery_id": "d1",
+      "segment_id": "seg_001_opening",
+      "source_id": "enc-a",
+      "channel": "CH-1 城市频道",
+      "path": "segments/enc-a/seg_001.srt",
+      "received_seq": 1,
+      "received_at": "2026-12-31T18:59:58+08:00",
+      "attempt": 1,
+      "kind": "initial",
+      "note": "开场分段，主编码器时钟与节目时钟一致",
+      "clock": {
+        "domain": "enc-a",
+        "mode": "continuous",
+        "offset_ms": 0
+      }
+    },
+    {
+      "delivery_id": "d2",
+      "segment_id": "seg_002_intro",
+      "source_id": "enc-a",
+      "channel": "CH-1 城市频道",
+      "path": "segments/enc-a/seg_002.srt",
+      "received_seq": 2,
+      "received_at": "2026-12-31T19:09:58+08:00",
+      "attempt": 1,
+      "kind": "initial",
+      "note": "",
+      "clock": {
+        "domain": "enc-a",
+        "mode": "continuous",
+        "offset_ms": 0
+      }
+    },
+    {
+      "delivery_id": "d3",
+      "segment_id": "seg_003_main_a",
+      "source_id": "enc-a",
+      "channel": "CH-1 城市频道",
+      "path": "segments/enc-a/seg_003.srt",
+      "received_seq": 3,
+      "received_at": "2026-12-31T19:19:58+08:00",
+      "attempt": 1,
+      "kind": "initial",
+      "note": "文件名 seg_003.srt 的第一份（主频道 20:00-30:00）",
+      "clock": {
+        "domain": "enc-a",
+        "mode": "continuous",
+        "offset_ms": 0
+      }
+    },
+    {
+      "delivery_id": "d4",
+      "segment_id": "seg_004_gap",
+      "source_id": "enc-a",
+      "channel": "CH-1 城市频道",
+      "path": "segments/enc-a/seg_004.empty.srt",
+      "received_seq": 4,
+      "received_at": "2026-12-31T19:29:58+08:00",
+      "attempt": 1,
+      "kind": "initial",
+      "note": "早到的空投递：编码器瞬时异常写出 0 条 cue，留下 40:00-50:00 空白",
+      "clock": {
+        "domain": "enc-a",
+        "mode": "continuous",
+        "offset_ms": 0
+      }
+    },
+    {
+      "delivery_id": "d5",
+      "segment_id": "seg_005_mid",
+      "source_id": "enc-a",
+      "channel": "CH-1 城市频道",
+      "path": "segments/enc-a/seg_005.srt",
+      "received_seq": 5,
+      "received_at": "2026-12-31T19:39:58+08:00",
+      "attempt": 1,
+      "kind": "initial",
+      "note": "实际播出顺序在 seg_004 时段之前（30:00-40:00），到达顺序却在空投递之后",
+      "clock": {
+        "domain": "enc-a",
+        "mode": "continuous",
+        "offset_ms": 0
+      }
+    },
+    {
+      "delivery_id": "d6",
+      "segment_id": "seg_003_switch",
+      "source_id": "enc-c",
+      "channel": "CH-2 备用直播间",
+      "path": "segments/enc-c/seg_003.srt",
+      "received_seq": 6,
+      "received_at": "2026-12-31T19:49:58+08:00",
+      "attempt": 1,
+      "kind": "initial",
+      "note": "台切换后换源 enc-c，同名 seg_003.srt 是新历元从 0 重新开始；错误管线会借用 d3 的 offset=0，把它排到开场前",
+      "clock": {
+        "domain": "enc-c",
+        "mode": "restart_epoch"
+      }
+    },
+    {
+      "delivery_id": "d7",
+      "segment_id": "seg_006_dupe",
+      "source_id": "enc-a",
+      "channel": "CH-1 城市频道",
+      "path": "segments/enc-a/seg_006.srt",
+      "received_seq": 7,
+      "received_at": "2026-12-31T19:59:58+08:00",
+      "attempt": 1,
+      "kind": "initial",
+      "note": "",
+      "clock": {
+        "domain": "enc-a",
+        "mode": "continuous",
+        "offset_ms": 0
+      }
+    },
+    {
+      "delivery_id": "d8",
+      "segment_id": "seg_007_wrap",
+      "source_id": "enc-b",
+      "channel": "CH-1 城市频道（备用编码器乙）",
+      "path": "segments/enc-b/seg_007.srt",
+      "received_seq": 8,
+      "received_at": "2026-12-31T20:19:58+08:00",
+      "attempt": 1,
+      "kind": "initial",
+      "note": "媒体时钟在节目 83:20（原始计数跨 3,600,000）处真实回绕；回绕后的后半段若按原始时间直接摆放会落到 00:00 附近",
+      "clock": {
+        "domain": "enc-b",
+        "mode": "wrap",
+        "wrap_period_ms": 3600000
+      }
+    },
+    {
+      "delivery_id": "d9",
+      "segment_id": "seg_006_dupe",
+      "source_id": "enc-a",
+      "channel": "CH-1 城市频道",
+      "path": "redeliveries/seg_006.redeliver.srt",
+      "received_seq": 9,
+      "received_at": "2026-12-31T20:24:10+08:00",
+      "attempt": 2,
+      "kind": "redelivery",
+      "note": "投递保证机制的重投：与 d7 内容相同，重投后不得重复显示",
+      "clock": {
+        "domain": "enc-a",
+        "mode": "continuous",
+        "offset_ms": 0
+      }
+    },
+    {
+      "delivery_id": "d10",
+      "segment_id": "seg_004_gap",
+      "source_id": "enc-a",
+      "channel": "CH-1 城市频道",
+      "path": "redeliveries/seg_004.late.srt",
+      "received_seq": 10,
+      "received_at": "2026-12-31T20:31:42+08:00",
+      "attempt": 2,
+      "kind": "late_redelivery",
+      "note": "迟到的完整重投递，补齐 d4 空投递留下的 40:00-50:00 时间段",
+      "clock": {
+        "domain": "enc-a",
+        "mode": "continuous",
+        "offset_ms": 0
+      }
+    },
+    {
+      "delivery_id": "d11",
+      "segment_id": "seg_008_guest",
+      "source_id": "enc-x",
+      "channel": "江对岸分会场（外来信号）",
+      "path": "segments/enc-x/seg_008.srt",
+      "received_seq": 11,
+      "received_at": "2026-12-31T20:39:15+08:00",
+      "attempt": 1,
+      "kind": "initial",
+      "note": "未知外来源：清单无偏移，字幕中没有匹配的确认校时句，必须挂待处理账",
+      "clock": {
+        "domain": "enc-x",
+        "mode": "continuous"
+      }
+    },
+    {
+      "delivery_id": "d12",
+      "segment_id": "seg_009_finale",
+      "source_id": "enc-a",
+      "channel": "CH-1 城市频道",
+      "path": "segments/enc-a/seg_009.srt",
+      "received_seq": 12,
+      "received_at": "2026-12-31T20:59:58+08:00",
+      "attempt": 1,
+      "kind": "initial",
+      "note": "",
+      "clock": {
+        "domain": "enc-a",
+        "mode": "continuous",
+        "offset_ms": 0
+      }
+    }
+  ]
+}

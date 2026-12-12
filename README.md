@@ -64,3 +64,27 @@ If you'd like to contribute code to the library, see [CONTRIBUTING.md](CONTRIBUT
 ## License
 
 pysubs2 is licensed under the MIT license (see [LICENSE.txt](LICENSE.txt)).
+
+## Live broadcast segment timeline reconciliation (`livecue/`)
+
+This snapshot additionally ships `livecue`, a tool built on pysubs2 for merging
+multi-source, redelivered live-broadcast subtitle segments onto one stable
+program timeline. It handles media-clock wrap, channel-switch clock epochs
+that reuse a file name, duplicate redelivery deduplication by stable event
+identity, late redelivery filling an empty interval, and segments without a
+clock mapping kept in a durable pending ledger. It also proves cross-process
+breakpoint recovery with zero duplicate output and enforces an explicit bound
+on the active segment cache.
+
+Run the end-to-end evidence (four fresh subprocesses, all phenomena with
+real segment files and terminal assertions):
+
+```bash
+python3 -m livecue proof
+```
+
+See [`livecue/README.md`](livecue/README.md) for the archive manifest format,
+CLI commands, the phenomenon-to-source mapping table and the verification
+contract. The concrete scenario archive is in
+[`examples/live_program/`](examples/live_program/README.md), and the test
+suite is in `tests/test_livecue_*.py`.
