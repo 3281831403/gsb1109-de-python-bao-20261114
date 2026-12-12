@@ -1,0 +1,46 @@
+{
+  "permitted_fps": [
+    23.976,
+    24.0,
+    25.0
+  ],
+  "switch_window": [
+    8000,
+    20000
+  ],
+  "default_tolerance_ms": 120,
+  "anchors": [
+    {
+      "label": "b-head",
+      "event": 0,
+      "side": "start",
+      "observed": 20000,
+      "tolerance_ms": 60,
+      "kind": "confirmed"
+    },
+    {
+      "label": "b-pre",
+      "event": 19,
+      "side": "start",
+      "observed": 324000,
+      "tolerance_ms": 60,
+      "kind": "confirmed"
+    },
+    {
+      "label": "b-post",
+      "event": 20,
+      "side": "start",
+      "observed": 4491592,
+      "tolerance_ms": 60,
+      "kind": "confirmed"
+    },
+    {
+      "label": "b-tail",
+      "event": 39,
+      "side": "start",
+      "observed": 5125559,
+      "tolerance_ms": 60,
+      "kind": "confirmed"
+    }
+  ]
+}

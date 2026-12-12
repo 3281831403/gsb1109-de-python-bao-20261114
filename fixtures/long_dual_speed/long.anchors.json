@@ -1,0 +1,54 @@
+{
+  "permitted_fps": [
+    23.976,
+    24.0,
+    25.0
+  ],
+  "switch_window": [
+    8000,
+    20000
+  ],
+  "default_tolerance_ms": 120,
+  "anchors": [
+    {
+      "label": "head-1",
+      "event": 0,
+      "side": "start",
+      "observed": 18500,
+      "tolerance_ms": 60,
+      "kind": "confirmed"
+    },
+    {
+      "label": "head-2",
+      "event": 4,
+      "side": "start",
+      "observed": 162500,
+      "tolerance_ms": 60,
+      "kind": "confirmed"
+    },
+    {
+      "label": "tail-1",
+      "event": 9,
+      "side": "start",
+      "observed": 19088777,
+      "tolerance_ms": 60,
+      "kind": "confirmed"
+    },
+    {
+      "label": "tail-2",
+      "event": 15,
+      "side": "start",
+      "observed": 19439127,
+      "tolerance_ms": 60,
+      "kind": "confirmed"
+    },
+    {
+      "label": "suspect-12",
+      "event": 12,
+      "side": "start",
+      "observed": 19264852,
+      "tolerance_ms": 80,
+      "kind": "suspected"
+    }
+  ]
+}

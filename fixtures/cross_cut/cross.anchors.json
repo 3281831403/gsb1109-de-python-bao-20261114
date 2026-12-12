@@ -1,0 +1,46 @@
+{
+  "permitted_fps": [
+    23.976,
+    24.0,
+    25.0
+  ],
+  "switch_window": [
+    4000,
+    8000
+  ],
+  "default_tolerance_ms": 120,
+  "anchors": [
+    {
+      "label": "pre-1",
+      "event": 1,
+      "side": "start",
+      "observed": 80500,
+      "tolerance_ms": 40,
+      "kind": "confirmed"
+    },
+    {
+      "label": "cross-start",
+      "event": 3,
+      "side": "start",
+      "observed": 232500,
+      "tolerance_ms": 40,
+      "kind": "confirmed"
+    },
+    {
+      "label": "cross-end",
+      "event": 3,
+      "side": "end",
+      "observed": 253013,
+      "tolerance_ms": 40,
+      "kind": "confirmed"
+    },
+    {
+      "label": "post-5",
+      "event": 5,
+      "side": "start",
+      "observed": 323917,
+      "tolerance_ms": 40,
+      "kind": "confirmed"
+    }
+  ]
+}

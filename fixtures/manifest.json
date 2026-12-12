@@ -1,0 +1,104 @@
+{
+  "short_single_speed": {
+    "truth": {
+      "r1": 25.0,
+      "r2": 25.0,
+      "delta": 800,
+      "s": null
+    },
+    "naive_fps": 23.976
+  },
+  "long_dual_speed": {
+    "truth": {
+      "r1": 25.0,
+      "r2": 23.976,
+      "s": 12000,
+      "delta": -1500
+    },
+    "naive_fps": 25.0,
+    "gap_frames": 450000
+  },
+  "tie": {
+    "truth": {
+      "r1": 24.0,
+      "r2": 24.0,
+      "delta": 2000,
+      "s": null
+    }
+  },
+  "no_alignment": {
+    "truth": null
+  },
+  "cross_cut": {
+    "truth": {
+      "r1": 25.0,
+      "r2": 23.976,
+      "s": 6000,
+      "delta": 500
+    }
+  },
+  "bench_gap_growth": [
+    {
+      "truth": {
+        "r1": 25.0,
+        "r2": 23.976,
+        "s": 10000,
+        "delta": 0
+      },
+      "n_events": 40,
+      "gap_frames": 100000
+    },
+    {
+      "truth": {
+        "r1": 25.0,
+        "r2": 23.976,
+        "s": 10000,
+        "delta": 0
+      },
+      "n_events": 40,
+      "gap_frames": 1000000
+    },
+    {
+      "truth": {
+        "r1": 25.0,
+        "r2": 23.976,
+        "s": 10000,
+        "delta": 0
+      },
+      "n_events": 40,
+      "gap_frames": 5000000
+    }
+  ],
+  "bench_event_growth": [
+    {
+      "truth": {
+        "r1": 25.0,
+        "r2": 23.976,
+        "s": 10000,
+        "delta": 0
+      },
+      "n_events": 20,
+      "gap_frames": 1000000
+    },
+    {
+      "truth": {
+        "r1": 25.0,
+        "r2": 23.976,
+        "s": 10000,
+        "delta": 0
+      },
+      "n_events": 80,
+      "gap_frames": 1000000
+    },
+    {
+      "truth": {
+        "r1": 25.0,
+        "r2": 23.976,
+        "s": 10000,
+        "delta": 0
+      },
+      "n_events": 320,
+      "gap_frames": 1000000
+    }
+  ]
+}

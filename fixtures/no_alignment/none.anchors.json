@@ -1,0 +1,38 @@
+{
+  "permitted_fps": [
+    23.976,
+    24.0,
+    25.0
+  ],
+  "switch_window": [
+    2000,
+    9000
+  ],
+  "default_tolerance_ms": 120,
+  "anchors": [
+    {
+      "label": "n-a",
+      "event": 0,
+      "side": "start",
+      "observed": 12000,
+      "tolerance_ms": 50,
+      "kind": "confirmed"
+    },
+    {
+      "label": "n-b",
+      "event": 3,
+      "side": "start",
+      "observed": 72000,
+      "tolerance_ms": 50,
+      "kind": "confirmed"
+    },
+    {
+      "label": "n-c",
+      "event": 1,
+      "side": "start",
+      "observed": 36000,
+      "tolerance_ms": 50,
+      "kind": "confirmed"
+    }
+  ]
+}

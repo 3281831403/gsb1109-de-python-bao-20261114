@@ -1,0 +1,16 @@
+[project]
+name = "microdvd-diag"
+version = "0.1.0"
+description = "MicroDVD dual-framerate transfer timing diagnosis over real pysubs2 entry points"
+requires-python = ">=3.11"
+dependencies = ["pysubs2"]
+
+[project.scripts]
+microdvd-diag = "microdvd_diag.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["microdvd_diag*"]
